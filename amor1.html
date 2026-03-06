@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para o Amor da Minha Vida 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff0f5, #ffdbe8, #e66887);
+      color: #5a2330;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 20px;
+      animation: subir 10s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(255,255,255,0.18), rgba(255,255,255,0.18)),
+        url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80") center/cover;
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 35px 25px;
+      max-width: 700px;
+      border-radius: 28px;
+      box-shadow: 0 10px 40px rgba(165, 54, 88, 0.25);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #c2185b;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff4d88, #ff7aa8);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.25);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #b31352;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+      color: #6d3a48;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .message-box,
+    .counter-box {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.75);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(137, 43, 67, 0.12);
+    }
+
+    .message-box p {
+      font-size: 1.1rem;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(162, 53, 92, 0.16);
+      transition: 0.3s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .photo-card .caption {
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      color: #7a2d47;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .counter-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 10px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+    }
+
+    .counter-card span {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #d81b60;
+    }
+
+    .counter-card small {
+      color: #7a4555;
+      font-size: 0.95rem;
+    }
+
+    .music-player {
+      max-width: 500px;
+      margin: 30px auto;
+      background: #121212;
+      color: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .music-player h2 {
+      color: #1db954;
+      margin-bottom: 10px;
+    }
+
+    .music-player p {
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+
+    .music-player audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .music-player button {
+      background: #1db954;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      margin: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .music-player button:hover {
+      opacity: 0.9;
+    }
+
+    #introMusic {
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      color: #7b3d4f;
+      font-size: 1rem;
+    }
+
+    .signature {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #c2185b;
+      margin-top: 10px;
+    }
+
+    /* MODAL DAS FOTOS */
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s ease;
+      z-index: 9999;
+    }
+
+    .image-modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .image-modal-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      animation: zoomIn 0.3s ease;
+    }
+
+    .image-modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      display: block;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    .image-modal-caption {
+      text-align: center;
+      color: white;
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      color: #c2185b;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p,
+      .message-box p {
+        font-size: 1rem;
+      }
+
+      .close-modal {
+        top: -10px;
+        right: -4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <section class="hero">
+      <audio id="introMusic">
+        <source src="Ed Sheeran - Perfect.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+      </audio>
+
+      <div class="hero-card">
+        <h1>Para Você, Meu Amor 💖</h1>
+        <p>
+          Criei esse cantinho especial só para lembrar o quanto você é importante para mim.
+          Cada foto, cada música e cada palavra aqui tem um pedaço do meu coração.
+        </p>
+        <a href="#mensagem" class="btn" id="enterPage">Ver nossa página ✨</a>
+      </div>
+    </section>
+
+    <section id="mensagem">
+      <h2 class="section-title">Minha Mensagem Para Você</h2>
+      <p class="section-subtitle">1 Coríntios 13:4-7
+“O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha. Não maltrata, não procura seus interesses, não se ira facilmente, não guarda rancor. O amor não se alegra com a injustiça, mas se alegra com a verdade. Tudo sofre, tudo crê, tudo espera, tudo suporta.”</p>
+
+      <div class="message-box">
+        <p>
+          Amor, desde que você entrou na minha vida tudo ficou mais bonito, mais leve e mais especial.
+          Você é o meu sorriso em dias difíceis, minha paz no meio da correria e a melhor parte dos meus dias.
+          Quero viver muitos momentos ao seu lado, guardar memórias lindas e continuar escrevendo nossa história
+          com muito amor, carinho e companheirismo. Eu te amo demais! 💕
+        </p>
+      </div>
+    </section>
+
+    <section id="contador">
+      <h2 class="section-title">Nosso Tempo Juntos ⏳</h2>
+      <p class="section-subtitle">
+        Esse é o tempo que estamos juntos, mas não chega nem na metade do quanto eu pretendo passar ao seu lado.
+        Hoje é só mais uma página da nossa história amor e espero que eu esteja conseguindo te fazer a mulher mais feliz do mundo.
+        Porque você me faz o homem mais feliz desse mundo, que possamos viver sempre juntos meu amor te amo.
+      </p>
+
+      <div class="counter-box">
+        <p style="text-align:center; font-size:1.05rem;">
+          Desde <strong id="startDateText">06/09/2025</strong>, vivendo uma história linda 💞
+        </p>
+
+        <div class="counter">
+          <div class="counter-card">
+            <span id="days">0</span>
+            <small>Dias</small>
+          </div>
+          <div class="counter-card">
+            <span id="hours">0</span>
+            <small>Horas</small>
+          </div>
+          <div class="counter-card">
+            <span id="minutes">0</span>
+            <small>Minutos</small>
+          </div>
+          <div class="counter-card">
+            <span id="seconds">0</span>
+            <small>Segundos</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fotos">
+      <h2 class="section-title">Nossas Fotos 📸</h2>
+      <p class="section-subtitle">Gênesis 2:18
+O Senhor Deus disse: “Não é bom que o homem esteja sozinho. Farei alguém que o ajude e o complete”.</p>
+
+      <div class="gallery">
+        <div class="photo-card">
+          <img src="https://media.discordapp.net/attachments/1015319862144401479/1479256805094854676/IMG_0049.jpg?ex=69ab60c1&is=69aa0f41&hm=642e632a4b9d4c33c581667e7331080d15c7d3ea4bda404e6caf7607d2d43953&=&format=webp&width=642&height=856" alt="Foto 1">
+          <div class="caption">Nosso momento especial 💗</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://media.discordapp.net/attachments/1015319862144401479/1479256805422006314/7C34184D-221E-4520-B1F4-815F42AB45F2.png?ex=69ab60c1&is=69aa0f41&hm=a27aed25346cfc51e6f693df0631004b69e8db3481a4608fef490468ae737acd&=&format=webp&quality=lossless&width=570&height=856" alt="Foto 2">
+          <div class="caption">Você é meu lugar favorito ✨</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://media.discordapp.net/attachments/1015319862144401479/1479256805732253816/IMG_0174.jpg?ex=69ab60c1&is=69aa0f41&hm=b46db1b783ad9d2b0cc03dbb144ccf7f14c68cbf0455813adda442168593b62d&=&format=webp&width=642&height=856" alt="Foto 3">
+          <div class="caption">Cada lembrança vale ouro 💞</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://media.discordapp.net/attachments/1015319862144401479/1479256806374117408/BCE86148-F385-4368-A3B8-B8E02ED26822.jpg?ex=69ab60c1&is=69aa0f41&hm=4d3969b8de99fab3a2bb7cc11a7f54cef724ea8a8d2219d0fc19dd463bcebefb&=&format=webp&width=481&height=856" alt="Foto 4">
+          <div class="caption">Te amo cada dia mais 🌹</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="musicas">
+      <h2 class="section-title">Nossas Músicas 🎶</h2>
+      <p class="section-subtitle"></p>
+
+      <div class="music-player">
+        <h2>Nossa Playlist 🎶</h2>
+        <p id="nowPlaying">Tocando: Pra Sempre Com Você</p>
+
+        <audio id="player" controls autoplay></audio>
+
+        <div style="margin-top: 15px;">
+          <button onclick="prevMusic()">⏮ Anterior</button>
+          <button onclick="nextMusic()">⏭ Próxima</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="final">
+      <h2 class="section-title">Para Sempre Nós 💘</h2>
+      <p class="section-subtitle">1 João 4:18
+“No amor não há medo; ao contrário o perfeito amor expulsa o medo, porque o medo supõe castigo. Aquele que tem medo não está aperfeiçoado no amor.”</p>
+
+      <div class="message-box">
+        <p>
+          Obrigado por existir e por fazer meus dias mais felizes.
+          Independentemente do tempo, da distância ou das dificuldades,
+          meu coração sempre vai escolher você.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Feito com muito amor, carinho e saudade 💞
+      <div class="signature">De: Seu amor: Wesley ❤️</div>
+    </footer>
+  </div>
+
+  <!-- MODAL DAS IMAGENS -->
+  <div class="image-modal" id="imageModal">
+    <div class="image-modal-content">
+      <button class="close-modal" id="closeModal">&times;</button>
+      <img id="modalImage" src="" alt="Foto ampliada">
+      <div class="image-modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // CORAÇÕES SUBINDO
+    const heartsContainer = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 18 + 16) + "px";
+      heart.style.animationDuration = (Math.random() * 5 + 6) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // CONTADOR DE TEMPO JUNTOS
+    const startDate = new Date("2025-09-06T00:00:00");
+    document.getElementById("startDateText").textContent =
+      startDate.toLocaleDateString("pt-BR");
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // PLAYLIST AUTOMÁTICA
+    const playlist = [
+      { title: "Pra Sempre Com Você", src: "Jorge e Mateus - Pra Sempre Com Você (Letra Oficial) [xkX-fhGf3Qc].mp3" },
+      { title: "A Hora é Agora", src: "A Hora é Agora - Jorge & Mateus [pZgRuFpnu68].mp3" },
+      { title: "Casa Mobiliada", src: "Israel e Rodolffo - Casa Mobiliada.mp3" },
+      { title: "Photograph", src: "Ed Sheeran - Photograph.mp3" },
+      { title: "Chuva de Arroz", src: "Luan Santana - Chuva de Arroz.mp3" }
+    ];
+
+    let current = 0;
+    const player = document.getElementById("player");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const introMusic = document.getElementById("introMusic");
+    const enterPage = document.getElementById("enterPage");
+
+    function loadMusic(index) {
+      player.src = playlist[index].src;
+      nowPlaying.textContent = "Tocando: " + playlist[index].title;
+      player.load();
+      player.play().catch(() => {});
+    }
+
+    function nextMusic() {
+      current++;
+      if (current >= playlist.length) {
+        current = 0;
+      }
+      loadMusic(current);
+    }
+
+    function prevMusic() {
+      current--;
+      if (current < 0) {
+        current = playlist.length - 1;
+      }
+      loadMusic(current);
+    }
+
+    player.volume = 0.25;
+    introMusic.volume = 0.25;
+
+    player.addEventListener("ended", nextMusic);
+    loadMusic(current);
+
+    // MÚSICA DA CAPA
+    enterPage.addEventListener("click", function () {
+      introMusic.play().catch(() => {});
+
+      setTimeout(() => {
+        introMusic.pause();
+        introMusic.currentTime = 0;
+      }, 99000);
+    });
+
+    // QUANDO CLICAR OU TOCAR A PLAYLIST, A INTRO PARA
+    player.addEventListener("play", function () {
+      introMusic.pause();
+      introMusic.currentTime = 0;
+    });
+
+    player.addEventListener("click", function () {
+      introMusic.pause();
+      introMusic.currentTime = 0;
+    });
+
+    // MODAL DAS FOTOS
+    const fotos = document.querySelectorAll(".photo-card img");
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeModal = document.getElementById("closeModal");
+
+    fotos.forEach(foto => {
+      foto.addEventListener("click", () => {
+        modalImage.src = foto.src;
+        modalImage.alt = foto.alt;
+
+        const legenda = foto.parentElement.querySelector(".caption");
+        modalCaption.textContent = legenda ? legenda.textContent : "";
+
+        imageModal.classList.add("show");
+      });
+    });
+
+    function fecharModal() {
+      imageModal.classList.remove("show");
+      modalImage.src = "";
+    }
+
+    closeModal.addEventListener("click", fecharModal);
+
+    imageModal.addEventListener("click", function (event) {
+      if (event.target === imageModal) {
+        fecharModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        fecharModal();
+      }
+    });
+  </script>
+</body>
+</html>
